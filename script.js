@@ -58,7 +58,7 @@ function searchArtist() {
     }
 
     // 4. Construire l'URL de l'API avec le nom de l'artiste
-    const API_URL = "https://corsproxy.io/?https://api.deezer.com/search?q=${artistName}";
+    const API_URL = `https://corsproxy.io/?https://api.deezer.com/search?q=${artistName}`;
 
 
     //**! PAS TOUCHE!!! */
@@ -71,7 +71,6 @@ function searchArtist() {
             data.data.forEach(track => {
                 afficherTrack(track);
             });
-
             // TODO: Parcourir data.data avec forEach
             // Pour chaque track, appeler la fonction afficherTrack(track)
 
@@ -87,7 +86,7 @@ function afficherTrack(track) {
 
     // 1. Vérifier que track.preview existe (certains morceaux n'ont pas de preview)
     //    Si pas de preview, on ne crée pas de carte.
-    if (track = "") {
+    if (!track.preview) {
         return;
     }
 
@@ -112,7 +111,7 @@ function afficherTrack(track) {
             <span class="play-icon">▶️</span>
          </div>
       </div>
-      <h3>${track.artist.name}</h3>
+      <h3>${track.title}</h3>
       <p>${track.artist.name}</p>
       </div>
     `;
